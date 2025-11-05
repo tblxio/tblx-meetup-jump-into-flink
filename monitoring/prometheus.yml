@@ -1,0 +1,22 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: 'flink-jobmanager'
+    static_configs:
+      - targets: ['jobmanager:9249']
+        labels:
+          instance: 'jobmanager'
+
+  - job_name: 'flink-taskmanager-1'
+    static_configs:
+      - targets: ['taskmanager-1:9249']
+        labels:
+          instance: 'taskmanager-1'
+
+  - job_name: 'flink-taskmanager-2'
+    static_configs:
+      - targets: ['taskmanager-2:9249']
+        labels:
+          instance: 'taskmanager-2'
